@@ -1507,7 +1507,7 @@ function renderExamBar() {
   if ($('xbPub')) $('xbPub').onclick = async () => {
     if (!x.published && !n) return toast('문장을 먼저 넣어 주세요.', true);
     const r = await patchExam(x, { published: !x.published });
-    if (r) toast(r.published ? `${r.class_name || r.class_code} 학생들에게 ECHO 내신 서술형으로 공개했어요.` : '학생 공개를 내렸어요.');
+    if (r) toast(r.published ? `${r.class_name || r.class_code} 학생들에게 ECHO 내신 영작서술형으로 공개했어요.` : '학생 공개를 내렸어요.');
   };
 }
 async function patchExam(x, patch) {
@@ -1629,7 +1629,7 @@ function openExamSet(edit) {
       </div>
       <label>세트 이름 <span class="small">— 같은 시험 안에서 범위별로 나눌 때 (예: 9월 모의고사 / 교과서 3~4과 / 수특 1~5강)</span><input id="xsName" maxlength="40" value="${esc(edit ? edit.name || '' : '')}" placeholder="비워 두면 시험 전체 세트"></label>
       <label>시험 범위 메모<textarea id="xsScope" rows="3" maxlength="500" placeholder="예: 교과서 3~4과 / 2026 고2 9월 모의고사 / 수능특강 영어 1~5강">${esc(edit ? edit.scope || '' : '')}</textarea></label>
-      <label>ECHO 공개할 반 <span class="small">— 고르면 그 반 학생 화면의 '내신 서술형' 칸에 공개할 수 있어요</span><select id="xsClass"><option value="">반 목록 불러오는 중…</option></select></label>
+      <label>ECHO 공개할 반 <span class="small">— 고르면 그 반 학생 화면의 '내신 영작서술형' 칸에 공개할 수 있어요</span><select id="xsClass"><option value="">반 목록 불러오는 중…</option></select></label>
     </div>
     <div class="mf">${edit ? '<button class="btn ghost" id="xsDel" style="color:var(--red,#c0392b)">세트 삭제</button>' : ''}<span class="grow"></span><button class="btn ghost" data-close>취소</button><button class="btn primary" id="xsGo">${edit ? '저장' : '만들고 문장 넣기'}</button></div>`, 'sm');
   $('xsSchool').onchange = () => { $('xsNewWrap').hidden = $('xsSchool').value !== '__new'; if (!$('xsNewWrap').hidden) $('xsNew').focus(); };
